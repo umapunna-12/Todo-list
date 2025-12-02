@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+<style>
+  table{
+    width: 80%;
+    margin: 20px auto;
+    border-collapse: collapse;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+   
+    
+  }
+
+  th,td{
+     
+    padding: 10px;
+    font-size: 20px;
+    text-align: center;
+  }
+
+
+  button{
+    padding: 8px;
+    margin: 0px 4px;
+    font-size: 20px;
+    border-radius: 3px;
+  }
+  button:hover{
+    background-color: blue;
+    color: white;
+  }
+
+  input{
+   padding: 13px 6px;
+   font-size: 15px;
+   border-radius: 5px;
+
+  }
+
+
+  .main {
+  width: 60%;
+  margin: 10px auto;        
+  text-align: center;   
+}
+
+body {
+  padding-top: 40px;  
+  background-color: rgb(231, 249, 243);
+}
+</style>
+</head>
+<body>
+    <div class="main">
+    <h1>Car Operations</h1>
+    <form onsubmit="addCar(event)">
+        <input type="text" id="name" placeholder="Enter car name" required>
+        <input type="text" id="model" placeholder="Enter model name" required>
+        <input type="number" id="year" placeholder=" Enter year" required>
+        <button type="submit">add</button>
+    </form>
+
+    <h1>Car List</h1>
+    <div id="carTable">
+    </div>
+    </div>
+
+    <script>
+      let cars=[
+        {name:"Toyota",model:"Innova",year:2018},
+        {name:"Honda",model:"Civic",year:2020},
+        {name:"BMW 3 Series",model:"320d",year:2018},
+        {name:"Audi A4",model:"Premium Plus",year:2021},
+        // {name:"Mahindra ",model:"S5",year:2018},
+
+      ];
+
+    displayCars();
+
+    function addCar(event)  {
+      event.preventDefault(); // Stops the form from refreshing the page
+      
+      let name=document.getElementById("name").value;
+      let model=document.getElementById("model").value;
+      let year=document.getElementById("year").value
+
+      cars.push({name, model, year});
+      displayCars();
+
+
+      //This resets all input boxes back to empty
+      document.getElementById("name").value="";
+      document.getElementById("model").value="";
+      document.getElementById("year").value="";
+    }
+
+  
+
+  function displayCars(){
+    let trs="";
+    for(let ind in cars){
+      trs+=`
+          <tr>
+              <td>${cars[ind].name}</td>
+              <td>${cars[ind].model}</td>
+              <td>${cars[ind].year}</td>
+
+              <td>
+              <button onclick="editOperation(${ind})">Edit</button>
+              <button onclick="deleteOperation(${ind})">Delete</button>
+              </td>
+          </tr>
+      `;
+            }
+
+          let refElem=document.getElementById("carTable");
+          refElem.innerHTML=`
+           <table border="1px">
+            <tr>
+              <th>Name</th>
+              <th>Model</th>
+              <th>Year</th>
+              <th>CRUD Operation</th>
+            </tr>
+            ${trs}
+            </table>
+          `
+    }
+
+
+//delete operation
+function deleteOperation(i){
+  let res=confirm(" want to delete???...");
+  if(res==true){
+       cars.splice(i,1); //splice(i) will delete everything splice(startPosition, deleteCount) will delete oly one row at index getElementById
+        displayCars();
+    }
+
+}
+        
+
+
+//edit operation
+function editOperation(i){
+  const newname=prompt("New Name:",cars[i].name)
+  if(newname==null) return;
+
+  const newmodel=prompt("New Model:",cars[i].model)
+  if(newmodel==null) return;
+
+  const newyear=prompt("New Year:",cars[i].model)
+  if(newyear==null) return;
+
+  cars[i].name=newname.trim();
+  cars[i].model=newmodel.trim();
+  cars[i].year=Number(newyear);
+  displayCars();
+
+}
+
+    </script>
+</body>
+</html>
